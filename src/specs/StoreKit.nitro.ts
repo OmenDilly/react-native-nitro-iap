@@ -9,8 +9,18 @@ export interface StoreKit extends HybridObject<{ ios: 'swift' }> {
   getProducts(ids: StringHolder[]): Promise<SKProduct[]>
   purchase(id: string): Promise<PurchaseResult>
   restore(): Promise<PurchaseResult[]>
-  observeTransactions(): void
+  observeTransactions(callback: (result: PurchaseResult) => void): void
   finishTransaction(id: string): Promise<void>
+  beginRefundRequest(id: string): Promise<RefundRequestStatus>
+  showManageSubscriptions(): Promise<void>
+  presentCodeRedemptionSheet(): Promise<void>
+  sync(): Promise<void>
+  syncCurrentEntitlements(
+    callback: (result: PurchaseResult) => void
+  ): Promise<void>
+  checkUnfinishedTransactions(
+    callback: (result: PurchaseResult) => void
+  ): Promise<void>
 }
 
 export type SKProductType =
@@ -41,6 +51,9 @@ export interface PurchaseResult {
   state: PurchaseState
   transactionDate: number
   transactionId?: string
+  originalTransactionId?: string
   errorCode?: string
   errorMessage?: string
 }
+
+export type RefundRequestStatus = 'success' | 'userCancelled' | 'error'
