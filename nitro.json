@@ -1,0 +1,17 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["nitro_storekit"],
+  "ios": {
+    "iosModuleName": "NitroStoreKit"
+  },
+  "android": {
+    "androidNamespace": ["nitro_storekit"],
+    "androidCxxLibName": "NitroStoreKit"
+  },
+  "autolinking": {
+    "StoreKit": {
+      "swift": "HybridStoreKit"
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

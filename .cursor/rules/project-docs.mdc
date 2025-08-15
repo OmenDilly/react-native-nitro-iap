@@ -1,0 +1,8 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+nitro modules docs: https://raw.githubusercontent.com/mrousavy/nitro/refs/heads/main/docs/static/llms.txt
+
+apple StoreKit docs: https://developer.apple.com/documentation/StoreKit
